@@ -67,7 +67,7 @@ steps:
 
   test_blueprint_master:
     stage: test
-    title: Test blueprint
+    title: Test blueprint master
     image: ${{build}}
     working_directory: ${{clone_blueprint_master}}
     commands:
@@ -82,7 +82,7 @@ steps:
 
   test_blueprint_branch:
     stage: test
-    title: Test blueprint
+    title: Test blueprint branch
     image: ${{build}}
     working_directory: ${{clone_blueprint_branch}}
     commands:
