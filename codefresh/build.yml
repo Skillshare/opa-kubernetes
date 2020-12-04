@@ -103,3 +103,7 @@ steps:
     registry: utility
     image_name: conftest/kubernetes
     tag: latest
+    when:
+      condition:
+        all:
+          executeForMasterBranch: "'${{CF_BRANCH}}' == 'master'"
