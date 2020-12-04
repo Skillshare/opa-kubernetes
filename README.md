@@ -83,7 +83,8 @@ Applies to: `Deployment`, `Job`, `CronJob`
 
 Applies to `sandbox` environments
 
-- [SBX-01](RULES.md#SBX-01): VPN only access
+- [SBX-01](RULES.md#STG-01): VPN only access
+- [SBX-02](RULES.md#STG-01): Max 2 replicas
 
 ### Staging
 
