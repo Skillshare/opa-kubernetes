@@ -46,3 +46,14 @@ setup() {
 
 	assert_denied 'SBX-01'
 }
+
+@test "SBX-02 - HPA replicas" {
+	yq w \
+		"test/fixtures/pass/horizontal_pod_autoscaler.yml" \
+		'spec.maxReplicas'	20 \
+		> "${BATS_TMPDIR}/hpa.yml"
+
+	run conftest test -n sandbox "${BATS_TMPDIR}/hpa.yml"
+	assert_failure
+	assert_denied 'SBX-02'
+}
