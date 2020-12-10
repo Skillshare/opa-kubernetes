@@ -46,6 +46,7 @@ steps:
     repo: skillshare/blueprint
     revision: ${{CF_BRANCH}}
     git: github
+    fail_fast: false
 
   build:
     stage: prepare
