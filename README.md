@@ -33,6 +33,7 @@ Goals:
 - [MTA-02](RULES.md#MTA-02): mandatory labels
 - [MTA-03](RULES.md#MTA-03): `name` well formed
 - [MTA-04](RULES.md#MTA-04): Non-empty `annotations` and `labels`
+- [MTA-05](RULES.md#MTA-05): String vlaues for `annotations` and `labels`
 
 ### Workloads
 
