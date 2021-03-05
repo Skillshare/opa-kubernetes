@@ -10,6 +10,7 @@ deny[msg] {
 }
 
 required_labels {
+	input.metadata.labels
 	input.metadata.labels["app.kubernetes.io/name"]
 	input.metadata.labels["app.kubernetes.io/instance"]
 	input.metadata.labels["app.kubernetes.io/version"]
@@ -26,7 +27,6 @@ deny[msg] {
 deny[msg] {
 	kubernetes.is_workload
 	template := kubernetes.workload_template(input)
-	input.metadata.labels
 	not required_labels with input as template
 	msg = sprintf("[MTA-02] %s template must include Kubernetes recommended labels: https://kubernetes.io/docs/concepts/overview/working-with-objects/common-labels/#labels", [name])
 }
