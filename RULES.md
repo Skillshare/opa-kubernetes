@@ -88,6 +88,24 @@ Requires `Jobs` set an explicit `backoffLimit`. The default likely
 does not work in all cases. This forces manifest authors to choose an
 applicable `backoffLimit`.
 
+## CFG-01
+
+`ConfigMap` value keys are explicit strings.
+
+Broken example:
+
+```
+data:
+  ENABLE_FEATURE: true
+```
+
+Resolve by quoting all values.
+
+```
+data:
+  ENABLE_FEATURE: 'true'
+```
+
 ## SEC-01
 
 `Secret` using `data` specify valid Base64 encoded keys.

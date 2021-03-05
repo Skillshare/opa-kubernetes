@@ -55,6 +55,10 @@ Applies to: `Deployment`, `Job`, `CronJob`
 
 - [JOB-01](RULES.md#JOB-01): explicit `backoffLimit` set
 
+### ConfigMap
+
+- [CFG-01](RULES.md#CFG-01): values are String type
+
 ### Secrets
 
 - [SEC-01](RULES.md#SEC-01): base64 encoded secrets contain valid Base64 encoded keys
