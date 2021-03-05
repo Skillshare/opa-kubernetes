@@ -10,7 +10,7 @@ deny[msg] {
 }
 
 required_labels {
-	input.metadata.labels
+	not is_null(input.metadata.labels)
 	input.metadata.labels["app.kubernetes.io/name"]
 	input.metadata.labels["app.kubernetes.io/instance"]
 	input.metadata.labels["app.kubernetes.io/version"]
