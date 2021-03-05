@@ -114,7 +114,6 @@ setup() {
 	rsync -r test/fixtures/pass/ "${fixture}"
 
 	yq w -i "${fixture}/deployment.yml" 'metadata.annotations' null
-	cat "${fixture}/deployment.yml"
 
 	run conftest test "${fixture}/"*
 	assert_failure
@@ -127,7 +126,6 @@ setup() {
 	rsync -r test/fixtures/pass/ "${fixture}"
 
 	yq w -i "${fixture}/deployment.yml" 'metadata.labels' null
-	cat "${fixture}/deployment.yml"
 
 	run conftest test "${fixture}/"*
 	assert_failure
@@ -140,7 +138,6 @@ setup() {
 	rsync -r test/fixtures/pass/ "${fixture}"
 
 	yq w -i "${fixture}/deployment.yml" 'spec.template.metadata.annotations' null
-	cat "${fixture}/deployment.yml"
 
 	run conftest test "${fixture}/"*
 	assert_failure
@@ -153,7 +150,6 @@ setup() {
 	rsync -r test/fixtures/pass/ "${fixture}"
 
 	yq w -i "${fixture}/deployment.yml" 'spec.template.metadata.labels' null
-	cat "${fixture}/deployment.yml"
 
 	run conftest test "${fixture}/"*
 	assert_failure
