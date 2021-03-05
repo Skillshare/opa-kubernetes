@@ -41,6 +41,9 @@ Applies to: `Deployment`, `Job`, `CronJob`
 - [WRK-01](RULES.md#WRK-01): containers set resource requests and limits
 - [WRK-02](RULES.md#WRK-02): `volumeMount` matches `volume`
 - [WRK-03](RULES.md#WRK-03): `volumes` are mounted
+- [WRK-04](RULES.md#WRK-04): container names do not contain invalid
+  characters
+- [WRK-05](RULES.md#WRK-05): `env` values are explicit strings
 
 ### Deployments
 

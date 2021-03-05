@@ -43,6 +43,30 @@ Container `volumeMount` names match a declared `volume`
 
 A declared `volumes` is mounted in at least one container.
 
+## WRK-04
+
+Container names do not contain invalid characters.
+
+## WRK-05
+
+Declared `env` name/value pairs specify string values.
+
+Example:
+
+```
+env:
+  - name: ENABLE_FEATURE
+    value: true
+```
+
+Resolve by quoting all values.
+
+```
+env:
+  - name: ENABLE_FEATURE
+    value: 'true'
+```
+
 ## DPL-01
 
 Containers set `livenessProbe` and `readinessProbe` of any type.
@@ -111,8 +135,8 @@ Validate workloads set specific tags by by providing a data file to
 ```
 # data/datadog_required_tags.yaml
 datadog_required_tags:
-	- environment
-	- service
+  - environment
+  - service
 ```
 
 Next pass the `-d` or `--data` argument to conftest:
@@ -129,7 +153,7 @@ Example valid annotation:
 
 ```
 ad.datadoghq.com/dummy.logs: |
-	[{ "source": "docker", "service": "dummy" }]
+  [{ "source": "docker", "service": "dummy" }]
 ```
 
 Where `dummy` is a declared container.
