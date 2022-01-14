@@ -164,3 +164,17 @@ setup() {
 	assert_failure
 	assert_denied 'DOG-02'
 }
+
+#############################################################
+#                                                           #
+#                       DOG-03                              #
+#                                                           #
+#############################################################
+
+@test "DOG-03 - Malformed JSON" {
+	yq w test/fixtures/pass/service.yml \
+		'metadata.annotations."ad.datadoghq.com/service.instances"' '[}['> "${BATS_TMPDIR}/service.yml"
+	run conftest test --namespace datadog "${BATS_TMPDIR}/service.yml"
+	assert_failure
+	assert_denied 'DOG-03'
+}
