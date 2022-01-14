@@ -9,6 +9,8 @@ metadata:
     app.kubernetes.io/component: tests
     app.kubernetes.io/part-of: dummy
     app.kubernetes.io/managed-by: hand
+    tags.datadoghq.com/env: prod
+    tags.datadoghq.com/service: test
   annotations:
     ad.datadoghq.com/service.instances: "[]"
 spec:

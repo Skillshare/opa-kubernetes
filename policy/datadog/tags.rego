@@ -55,9 +55,33 @@ deny[msg] {
 }
 
 deny[msg] {
+	kubernetes.is_service
+	label := "tags.datadoghq.com/env"
+	env := input.metadata.labels[label]
+	not allowed_envs[env]
+	msg = sprintf("[DOG-01] %s %s only allows env: %v", [input.kind, name, allowed_envs])
+}
+
+deny[msg] {
 	template := kubernetes.workload_template(input)
 	label := "tags.datadoghq.com/env"
 	env := template.metadata.labels[label]
 	not allowed_envs[env]
 	msg = sprintf("[DOG-01] %s %s template only allows env: %v", [input.kind, name, allowed_envs])
+}
+
+deny[msg] {
+	kubernetes.is_service
+	tag := universal_tags[_]
+	not tag == "version"
+	label := sprintf("tags.datadoghq.com/%s", [tag])
+	not input.metadata.labels[label]
+	msg = sprintf("[DOG-01] %s %s must set %s label", [input.kind, name, label])
+}
+
+deny[msg] {
+	kubernetes.is_service
+	label := "tags.datadoghq.com/version"
+	input.metadata.labels[label]
+	msg = sprintf("[DOG-01] %s %s must not set %s label", [input.kind, name, label])
 }

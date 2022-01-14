@@ -135,6 +135,43 @@ setup() {
 	assert_denied 'DOG-01'
 }
 
+@test "DOG-01 - Service missing tags" {
+	tags=(env service)
+
+	for tag in "${tags[@]}"; do
+		yq d test/fixtures/pass/service.yml \
+			"metadata.labels.\"tags.datadoghq.com/${tag}\"" > "${BATS_TMPDIR}/service.yml"
+
+		run conftest test --namespace datadog "${BATS_TMPDIR}/service.yml"
+		assert_failure
+		assert_denied 'DOG-01'
+
+		yq d test/fixtures/pass/service.yml \
+			"metadata.labels.\"tags.datadoghq.com/${tag}\"" > "${BATS_TMPDIR}/service.yml"
+		run conftest test --namespace datadog "${BATS_TMPDIR}/service.yml"
+		assert_failure
+		assert_denied 'DOG-01'
+	done
+}
+
+@test "DOG-01 - Service invalid env" {
+	yq w test/fixtures/pass/service.yml \
+		'metadata.labels."tags.datadoghq.com/env"' 'junk' > "${BATS_TMPDIR}/service.yml"
+
+	run conftest test --namespace datadog "${BATS_TMPDIR}/service.yml"
+	assert_failure
+	assert_denied 'DOG-01'
+}
+
+@test "DOG-01 - Service includes version label" {
+	yq w test/fixtures/pass/service.yml \
+		'metadata.labels."tags.datadoghq.com/version"' 'junk' > "${BATS_TMPDIR}/service.yml"
+
+	run conftest test --namespace datadog "${BATS_TMPDIR}/service.yml"
+	assert_failure
+	assert_denied 'DOG-01'
+}
+
 #############################################################
 #                                                           #
 #                       DOG-02                              #
