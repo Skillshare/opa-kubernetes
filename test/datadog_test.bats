@@ -208,10 +208,18 @@ setup() {
 #                                                           #
 #############################################################
 
-@test "DOG-03 - Malformed JSON" {
+@test "DOG-03 - Service malformed autodiscovery JSON" {
 	yq w test/fixtures/pass/service.yml \
 		'metadata.annotations."ad.datadoghq.com/service.instances"' '[}['> "${BATS_TMPDIR}/service.yml"
 	run conftest test --namespace datadog "${BATS_TMPDIR}/service.yml"
+	assert_failure
+	assert_denied 'DOG-03'
+}
+
+@test "DOG-03 - Deployment malformed autodiscovery JSON" {
+	yq w test/fixtures/pass/deployment.yml \
+		'spec.template.metadata.annotations."ad.datadoghq.com/php-fpm.instances"' '[}' > "${BATS_TMPDIR}/deployment.yml"
+	run conftest test --namespace datadog "${BATS_TMPDIR}/deployment.yml"
 	assert_failure
 	assert_denied 'DOG-03'
 }
