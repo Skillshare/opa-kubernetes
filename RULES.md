@@ -187,6 +187,12 @@ ad.datadoghq.com/dummy.logs: |
 
 Where `dummy` is a declared container.
 
+## DOG-03
+
+Autodiscovery annotations such as
+`ad.datadoghq.com/service.instances` or
+`ad.datdoghq.com/php-fpm.instances` are valid JSON.
+
 ## SBX-01
 
 Check the `apps` ingress whitelists our vpns. Exampl valid annotation:
