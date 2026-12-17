@@ -29,7 +29,6 @@ steps:
     image: 289698421666.dkr.ecr.us-east-1.amazonaws.com/conftest/kubernetes:latest
     matrix:
       commands:
-        - [check-release sandbox]
         - [check-release staging]
         - [check-release prod]
     when:

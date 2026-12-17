@@ -92,18 +92,11 @@ Applies to: `Deployment`, `Job`, `CronJob`
 [opa]: https://www.openpolicyagent.org/
 [conftest]: https://conftest.dev
 
-### Sandbox
-
-Applies to `sandbox` environments
-
-- [SBX-01](RULES.md#STG-01): VPN only access
-- [SBX-02](RULES.md#STG-01): Max 2 replicas
-
 ### Staging
 
 Applies to the `staging` environment
 
-- [STG-01](RULES.md#SBX-01): VPN only access
+- [STG-01](RULES.md#STG-01): VPN only access
 
 ## Developing
 
