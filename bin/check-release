@@ -107,11 +107,6 @@ main() {
 		--policy-namespace datadog
 
 	case "${1}" in
-	sandbox)
-		log::indicator "Checking sandbox policies"
-		log::exec_command "${helm_args[@]}" -p "${POLICY_PATH}" \
-			--policy-namespace sandbox
-		;;
 	staging)
 		log::indicator "Checking staging policies"
 		log::exec_command "${helm_args[@]}" -p "${POLICY_PATH}" \

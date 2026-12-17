@@ -4,7 +4,7 @@ import data.kubernetes
 
 universal_tags := ["env", "service", "version"]
 
-allowed_envs := {"sandbox", "staging", "prod"}
+allowed_envs := {"staging", "prod"}
 
 name = input.metadata.name
 
